@@ -147,7 +147,7 @@ module.exports = {
             },
             {
               target: 'deb',
-              arch: ['x64', 'armv7l', 'arm64'],
+              arch: ['x64', 'arm64'],
             },
             {
               target: 'rpm',

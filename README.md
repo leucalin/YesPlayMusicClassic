@@ -226,7 +226,6 @@ Linux 下打包 deb/rpm/AppImage 还需要 `rpm`、`libarchive-tools`、`libopen
 | ------------------------------------------ | ------------------------- |
 | `yarn electron:build --windows nsis:ia32`  | Windows 32 位             |
 | `yarn electron:build --windows nsis:arm64` | Windows ARM               |
-| `yarn electron:build --linux deb:armv7l`   | Debian armv7l（树莓派等） |
 | `yarn electron:build --macos dir:arm64`    | macOS ARM                 |
 
 ## :computer: 配置开发环境
