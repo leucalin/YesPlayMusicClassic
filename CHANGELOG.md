@@ -18,6 +18,7 @@
 - 修复 3 处历史遗留的 lint 错误，`yarn lint` 现在可以跑通（仍有 7 条 warning）
 - DBus/MPRIS 不可用（例如没有 `~/.dbus-keyrings` 或没有会话总线）时，主进程不再弹出致命错误对话框，改为记录日志并继续运行
 - 修复 Electron 45 下窗口空白：渲染进程资源改由内置 http 服务同源加载，不再使用会被 CORS 拦截的 `app://` 协议
+- 修复本地构建缺少 `VUE_APP_*` 环境变量导致接口 baseURL 为空、首页/发现页空白、歌词与在线播放失败的问题（新增 `.env.production` / `.env.development`）
 
 ### Removed
 
