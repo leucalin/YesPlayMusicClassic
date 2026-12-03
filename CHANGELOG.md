@@ -16,6 +16,7 @@
 - 适配 Electron 新 API：移除已废弃的 `enableRemoteModule`，`new-window` 事件改为 `setWindowOpenHandler`，外部链接行为不变
 - 构建脚本内置 `--openssl-legacy-provider`，webpack 4 可在 Node 22 下正常构建
 - 修复 3 处历史遗留的 lint 错误，`yarn lint` 现在可以跑通（仍有 7 条 warning）
+- DBus/MPRIS 不可用（例如没有 `~/.dbus-keyrings` 或没有会话总线）时，主进程不再弹出致命错误对话框，改为记录日志并继续运行
 
 ### Removed
 

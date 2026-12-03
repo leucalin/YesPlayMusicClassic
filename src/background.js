@@ -38,6 +38,21 @@ const log = text => {
   console.log(`${clc.blueBright('[background.js]')} ${text}`);
 };
 
+// Optional integrations (MPRIS, auto updater, osdlyrics) talk to services that
+// may be missing or unreachable. Without a handler, Node turns those rejected
+// promises into an uncaught exception and Electron shows a fatal error dialog.
+process.on('unhandledRejection', reason => {
+  const message = reason && reason.stack ? reason.stack : reason;
+  log(`unhandled rejection: ${message}`);
+});
+
+// dbus-next reports a failed DBus handshake by throwing from inside a stream
+// callback, which Electron would surface as a fatal "JavaScript error" dialog.
+// Keep the player usable and leave a trace in the log instead.
+process.on('uncaughtException', err => {
+  log(`uncaught exception: ${err && err.stack ? err.stack : err}`);
+});
+
 const closeOnLinux = (e, win, store) => {
   let closeOpt = store.get('settings.closeAppOption');
   if (closeOpt !== 'exit') {
@@ -266,7 +281,9 @@ class Background {
   checkForUpdates() {
     if (isDevelopment) return;
     log('checkForUpdates');
-    autoUpdater.checkForUpdatesAndNotify();
+    autoUpdater.checkForUpdatesAndNotify().catch(err => {
+      log(`failed to check for updates: ${err.message}`);
+    });
 
     const showNewVersionMessage = info => {
       dialog
@@ -441,7 +458,11 @@ class Background {
 
       // create mpris
       if (isCreateMpris) {
-        createMpris(this.window);
+        try {
+          createMpris(this.window);
+        } catch (err) {
+          log(`failed to create mpris: ${err.message}`);
+        }
       }
     });
 
