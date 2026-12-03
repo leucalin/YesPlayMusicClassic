@@ -80,6 +80,10 @@ jobs:
       - name: Build/release Electron app
         uses: samuelmeuli/action-electron-builder@v1.6.0
         env:
+          # webpack 4 hashes with md4, which OpenSSL 3 only allows via the
+          # legacy provider. The action invokes vue-cli-service directly, so
+          # the flag from package.json scripts does not apply here.
+          NODE_OPTIONS: --openssl-legacy-provider
           VUE_APP_NETEASE_API_URL: /api
           VUE_APP_ELECTRON_API_URL: /api
           VUE_APP_ELECTRON_API_URL_DEV: http://127.0.0.1:10754
