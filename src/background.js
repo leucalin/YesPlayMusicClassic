@@ -191,7 +191,6 @@ class Background {
       webPreferences: {
         webSecurity: false,
         nodeIntegration: true,
-        enableRemoteModule: true,
         contextIsolation: false,
       },
       backgroundColor:
@@ -341,28 +340,28 @@ class Background {
       this.window.webContents.send('isMaximized', false);
     });
 
-    this.window.webContents.on('new-window', function (e, url) {
-      e.preventDefault();
+    this.window.webContents.setWindowOpenHandler(({ url }) => {
       log('open url');
       const excludeHosts = ['www.last.fm'];
       const exclude = excludeHosts.find(host => url.includes(host));
       if (exclude) {
-        const newWindow = new BrowserWindow({
-          width: 800,
-          height: 600,
-          titleBarStyle: 'default',
-          title: 'YesPlayMusicClassic',
-          webPreferences: {
-            webSecurity: false,
-            nodeIntegration: true,
-            enableRemoteModule: true,
-            contextIsolation: false,
+        return {
+          action: 'allow',
+          overrideBrowserWindowOptions: {
+            width: 800,
+            height: 600,
+            titleBarStyle: 'default',
+            title: 'YesPlayMusicClassic',
+            webPreferences: {
+              webSecurity: false,
+              nodeIntegration: true,
+              contextIsolation: false,
+            },
           },
-        });
-        newWindow.loadURL(url);
-        return;
+        };
       }
       shell.openExternal(url);
+      return { action: 'deny' };
     });
   }
 
@@ -477,7 +476,7 @@ class Background {
     });
 
     if (!isMac) {
-      app.on('second-instance', (e, cl, wd) => {
+      app.on('second-instance', () => {
         if (this.window) {
           this.window.show();
           if (this.window.isMinimized()) {

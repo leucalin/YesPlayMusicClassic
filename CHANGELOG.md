@@ -11,6 +11,11 @@
 - 更名为 YesPlayMusicClassic，同步更新窗口标题、托盘、菜单、Touch Bar、MPRIS、Discord Presence、媒体会话标题与各语言文案
 - 发布与自动更新源改为 `leucalin/YesPlayMusicClassic`，不再跟随上游 3.x
 - 版本号从 `0.4.11` 递增到 `0.5.0`
+- 运行时升级：Electron 13 → 45.6、electron-builder 23 → 26、electron-updater 5 → 6
+- 框架升级：Vue 2.6 → 2.7.16，Vue CLI 4.5.0 → 4.5.19；构建与 CI 改用 Node.js 22
+- 适配 Electron 新 API：移除已废弃的 `enableRemoteModule`，`new-window` 事件改为 `setWindowOpenHandler`，外部链接行为不变
+- 构建脚本内置 `--openssl-legacy-provider`，webpack 4 可在 Node 22 下正常构建
+- 修复 3 处历史遗留的 lint 错误，`yarn lint` 现在可以跑通（仍有 7 条 warning）
 
 ### Removed
 

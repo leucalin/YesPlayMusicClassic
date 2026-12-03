@@ -32,6 +32,19 @@
 - 上游 `1.x` 已经冻结在 0.4.11，除非有安全修复，否则不合并上游改动。
 - 破坏既有使用习惯的改动不接受，这正是不跟随 3.x 的原因。
 
+## 🛠 技术栈
+
+| 组件                              | 版本                 |
+| --------------------------------- | -------------------- |
+| Electron                          | 45.6                 |
+| Vue                               | 2.7.16（Vue 2 最终版） |
+| Vue Router / Vuex / vue-i18n      | 3 / 3 / 8            |
+| 构建                              | Vue CLI 4.5 + webpack 4 |
+| electron-builder / electron-updater | 26 / 6             |
+| Node.js（构建）                   | 22                   |
+
+Vue 2 和 webpack 4 都已停止维护。1.x 的代码是 Options API + webpack 4 配置，迁到 Vue 3 等于重写；所以本分支只升级运行时和依赖版本，保持现有交互不变。构建脚本已内置 `--openssl-legacy-provider`，Node 22 下可直接构建。
+
 ## ✨ 特性
 
 - ✅ 使用 Vue.js 全家桶开发
@@ -196,8 +209,7 @@ cd /home/runner/${REPL_SLUG}/music && yarn install && yarn run build
 
 如果在 Release 页面没有找到适合你的设备的安装包的话，你可以根据下面的步骤来打包自己的客户端。
 
-1. 打包 Electron 需要用到 Node.js 和 Yarn。可前往 [Node.js 官网](https://nodejs.org/zh-cn/) 下载安装包。安装 Node.js
-   后可在终端里执行 `npm install -g yarn` 来安装 Yarn。
+1. 打包 Electron 需要 Node.js 22 和 Yarn。可前往 [Node.js 官网](https://nodejs.org/zh-cn/) 下载安装包，安装后执行 `npm install -g yarn` 安装 Yarn。
 
 2. 使用 `git clone --recursive https://github.com/leucalin/YesPlayMusicClassic.git` 克隆本仓库到本地。
 
@@ -206,6 +218,8 @@ cd /home/runner/${REPL_SLUG}/music && yarn install && yarn run build
 4. 复制 `/.env.example` 文件为 `/.env` 。
 
 5. 选择下列表格的命令来打包适合的你的安装包，打包出来的文件在 `/dist_electron` 目录下。了解更多信息可访问 [electron-builder 文档](https://www.electron.build/cli)
+
+Linux 下打包 deb/rpm/AppImage 还需要 `rpm`、`libarchive-tools`、`libopenjp2-tools`（与 CI 一致）。
 
 | 命令                                       | 说明                      |
 | ------------------------------------------ | ------------------------- |
@@ -216,7 +230,7 @@ cd /home/runner/${REPL_SLUG}/music && yarn install && yarn run build
 
 ## :computer: 配置开发环境
 
-本项目由 [NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) 提供 API。
+本项目由 [NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) 提供 API。开发需要 Node.js 22 + Yarn 1.x。
 
 运行本项目
 
