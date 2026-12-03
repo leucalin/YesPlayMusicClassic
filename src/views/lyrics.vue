@@ -59,50 +59,54 @@
                   </span>
                 </div>
                 <div class="subtitle">
-                  <router-link
-                    v-if="artist.id !== 0"
-                    :to="`/artist/${artist.id}`"
-                    @click.native="toggleLyrics"
-                    >{{ artist.name }}
-                  </router-link>
-                  <span v-else>
-                    {{ artist.name }}
-                  </span>
-                  <span v-if="album.id !== 0">
-                    -
+                  <span class="subtitle-text">
                     <router-link
-                      :to="`/album/${album.id}`"
-                      :title="album.name"
+                      v-if="artist.id !== 0"
+                      :to="`/artist/${artist.id}`"
                       @click.native="toggleLyrics"
-                      >{{ album.name }}
+                      >{{ artist.name }}
                     </router-link>
+                    <span v-else>
+                      {{ artist.name }}
+                    </span>
+                    <span v-if="album.id !== 0">
+                      -
+                      <router-link
+                        :to="`/album/${album.id}`"
+                        :title="album.name"
+                        @click.native="toggleLyrics"
+                        >{{ album.name }}
+                      </router-link>
+                    </span>
                   </span>
-                </div>
-              </div>
-              <div class="top-right">
-                <div class="quality-control" @click.stop>
-                  <button
-                    class="quality-button"
-                    :title="$t('player.quality')"
-                    @click.stop="toggleQualityMenu"
-                  >
-                    {{ qualityText }}
-                  </button>
-                  <div v-if="showQualityMenu" class="quality-menu">
-                    <div
-                      v-for="option in qualityOptions"
-                      :key="option.value"
-                      class="item"
-                      :class="{ active: option.value === currentQuality }"
-                      @click.stop="changeQuality(option.value)"
+                  <div class="quality-control" @click.stop>
+                    <button
+                      class="quality-button"
+                      :title="$t('player.quality')"
+                      @click.stop="toggleQualityMenu"
                     >
-                      <span>{{ option.label }}</span>
-                      <span v-if="option.value === currentQuality" class="check"
-                        >✓</span
+                      {{ qualityText }}
+                    </button>
+                    <div v-if="showQualityMenu" class="quality-menu">
+                      <div
+                        v-for="option in qualityOptions"
+                        :key="option.value"
+                        class="item"
+                        :class="{ active: option.value === currentQuality }"
+                        @click.stop="changeQuality(option.value)"
                       >
+                        <span>{{ option.label }}</span>
+                        <span
+                          v-if="option.value === currentQuality"
+                          class="check"
+                          >✓</span
+                        >
+                      </div>
                     </div>
                   </div>
                 </div>
+              </div>
+              <div class="top-right">
                 <div class="volume-control">
                   <button-icon :title="$t('player.mute')" @click.native="mute">
                     <svg-icon v-show="volume > 0.5" icon-class="volume" />
@@ -943,11 +947,92 @@ export default {
     .subtitle {
       margin-top: 4px;
       font-size: 1rem;
-      opacity: 0.58;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 1;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+
+      .subtitle-text {
+        flex: 1;
+        min-width: 0;
+        opacity: 0.58;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        overflow: hidden;
+      }
+
+      .quality-control {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        margin-left: 8px;
+
+        .quality-button {
+          padding: 2px 6px;
+          border: none;
+          border-radius: 6px;
+          background: transparent;
+          color: var(--color-text);
+          font-size: 12px;
+          font-weight: 600;
+          line-height: 18px;
+          opacity: 0.58;
+          cursor: default;
+          transition: opacity 125ms ease-out, background 125ms ease-out;
+
+          &:hover {
+            opacity: 0.88;
+            background: rgba(128, 128, 128, 0.12);
+          }
+        }
+
+        .quality-menu {
+          position: absolute;
+          bottom: 24px;
+          right: 0;
+          min-width: 128px;
+          padding: 6px;
+          border-radius: 12px;
+          background: rgba(255, 255, 255, 0.88);
+          border: 1px solid rgba(0, 0, 0, 0.06);
+          box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.08);
+          backdrop-filter: blur(12px);
+          z-index: 10;
+
+          [data-theme='dark'] & {
+            background: rgba(36, 36, 36, 0.78);
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
+          }
+
+          .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--color-text);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: default;
+
+            &:hover {
+              color: var(--color-primary);
+              background: var(--color-primary-bg-for-transparent);
+            }
+
+            &.active {
+              color: var(--color-primary);
+            }
+
+            .check {
+              margin-left: 12px;
+              font-size: 12px;
+            }
+          }
+        }
+      }
     }
 
     .top-part {
@@ -957,79 +1042,6 @@ export default {
       .top-right {
         display: flex;
         justify-content: space-between;
-
-        .quality-control {
-          position: relative;
-          display: flex;
-          align-items: center;
-          margin-right: 4px;
-
-          .quality-button {
-            padding: 2px 6px;
-            border: none;
-            border-radius: 6px;
-            background: transparent;
-            color: var(--color-text);
-            font-size: 12px;
-            font-weight: 600;
-            line-height: 18px;
-            opacity: 0.58;
-            cursor: default;
-            transition: opacity 125ms ease-out, background 125ms ease-out;
-
-            &:hover {
-              opacity: 0.88;
-              background: rgba(128, 128, 128, 0.12);
-            }
-          }
-
-          .quality-menu {
-            position: absolute;
-            bottom: 28px;
-            left: 0;
-            min-width: 128px;
-            padding: 6px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.08);
-            backdrop-filter: blur(12px);
-            z-index: 10;
-
-            [data-theme='dark'] & {
-              background: rgba(36, 36, 36, 0.78);
-              border-color: rgba(255, 255, 255, 0.08);
-              box-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
-            }
-
-            .item {
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              padding: 8px 12px;
-              border-radius: 8px;
-              color: var(--color-text);
-              font-size: 13px;
-              font-weight: 600;
-              white-space: nowrap;
-              cursor: default;
-
-              &:hover {
-                color: var(--color-primary);
-                background: var(--color-primary-bg-for-transparent);
-              }
-
-              &.active {
-                color: var(--color-primary);
-              }
-
-              .check {
-                margin-left: 12px;
-                font-size: 12px;
-              }
-            }
-          }
-        }
 
         .volume-control {
           margin: 0 10px;
