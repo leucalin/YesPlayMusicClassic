@@ -112,6 +112,11 @@ export default {
     play: 'Play',
     pause: 'Pause',
     mute: 'Mute',
+    quality: 'Audio quality',
+    qualityChanged: 'Audio quality switched to {quality}',
+    qualityUnavailable: 'This song cannot be played at that quality',
+    qualityNeedLogin:
+      'Quality preference saved. Sign in to apply it to playback.',
     nextUp: 'Next Up',
     translationLyric: 'lyric (trans)',
     PronunciationLyric: 'lyric (pronounce)',

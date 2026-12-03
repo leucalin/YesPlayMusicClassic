@@ -39,6 +39,7 @@ const excludeSaveKeys = [
   '_playing',
   '_personalFMLoading',
   '_personalFMNextLoading',
+  '_audioQuality',
 ];
 
 function setTitle(track) {
@@ -70,6 +71,7 @@ export default class {
     this._volumeBeforeMuted = 1; // 用于保存静音前的音量
     this._personalFMLoading = false; // 是否正在私人FM中加载新的track
     this._personalFMNextLoading = false; // 是否正在缓存私人FM的下一首歌曲
+    this._audioQuality = null; // 当前音频的实际码率信息，用于播放页展示音质
 
     // 播放信息
     this._list = []; // 播放列表
@@ -402,6 +404,9 @@ export default class {
   _getAudioSourceFromCache(id) {
     return getTrackSource(id).then(t => {
       if (!t) return null;
+      if (String(id) === String(this.currentTrackID)) {
+        this._audioQuality = { br: t.bitRate ?? null, type: null };
+      }
       return this._getAudioSourceBlobURL(t.source);
     });
   }
@@ -412,6 +417,12 @@ export default class {
         if (!result.data[0].url) return null;
         if (result.data[0].freeTrialInfo !== null) return null; // 跳过只能试听的歌曲
         const source = result.data[0].url.replace(/^http:/, 'https:');
+        if (String(track.id) === String(this.currentTrackID)) {
+          this._audioQuality = {
+            br: result.data[0].br ?? null,
+            type: result.data[0].type ?? null,
+          };
+        }
         if (store.state.settings.automaticallyCacheSongs) {
           cacheTrackSource(track, source, result.data[0].br);
         }
@@ -529,6 +540,9 @@ export default class {
     isCacheNextTrack,
     ifUnplayableThen = UNPLAYABLE_CONDITION.PLAY_NEXT_TRACK
   ) {
+    if (String(track.id) === String(this.currentTrackID)) {
+      this._audioQuality = null;
+    }
     return this._getAudioSource(track).then(source => {
       if (source) {
         let replaced = false;
@@ -559,6 +573,31 @@ export default class {
         return false;
       }
     });
+  }
+  /**
+   * Switch the streaming quality and reload the current track, keeping the
+   * playback position. Resolves to false when no source is available.
+   */
+  async setMusicQuality(quality) {
+    store.commit('changeMusicQuality', quality);
+    // Bitrate only matters for the authenticated /song/url endpoint. Without
+    // an account the stream URL is fixed, so keep playing the current source.
+    if (!this._howler || !this.currentTrack?.id || !isAccountLoggedIn()) {
+      return true;
+    }
+    const seek = this._howler.seek() || 0;
+    const shouldPlay = this.playing;
+    this._audioQuality = null;
+    let source = await this._getAudioSourceFromNetease(this.currentTrack);
+    if (!source) {
+      source = await this._getAudioSourceFromUnblockMusic(this.currentTrack);
+    }
+    if (!source) return false;
+    this._playAudioSource(source, shouldPlay);
+    if (seek > 0) {
+      this._howler?.once('load', () => this._howler?.seek(seek));
+    }
+    return true;
   }
   _cacheNextTrack() {
     let nextTrackID = this._isPersonalFM

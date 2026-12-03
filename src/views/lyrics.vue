@@ -80,6 +80,29 @@
                 </div>
               </div>
               <div class="top-right">
+                <div class="quality-control" @click.stop>
+                  <button
+                    class="quality-button"
+                    :title="$t('player.quality')"
+                    @click.stop="toggleQualityMenu"
+                  >
+                    {{ qualityText }}
+                  </button>
+                  <div v-if="showQualityMenu" class="quality-menu">
+                    <div
+                      v-for="option in qualityOptions"
+                      :key="option.value"
+                      class="item"
+                      :class="{ active: option.value === currentQuality }"
+                      @click.stop="changeQuality(option.value)"
+                    >
+                      <span>{{ option.label }}</span>
+                      <span v-if="option.value === currentQuality" class="check"
+                        >✓</span
+                      >
+                    </div>
+                  </div>
+                </div>
                 <div class="volume-control">
                   <button-icon :title="$t('player.mute')" @click.native="mute">
                     <svg-icon v-show="volume > 0.5" icon-class="volume" />
@@ -340,6 +363,7 @@ export default {
       date: this.formatTime(new Date()),
       isFullscreen: !!document.fullscreenElement,
       rightClickLyric: null,
+      showQualityMenu: false,
     };
   },
   computed: {
@@ -360,6 +384,45 @@ export default {
     },
     bgImageUrl() {
       return this.player.currentTrack?.al?.picUrl + '?param=512y512';
+    },
+    currentQuality() {
+      return String(this.settings.musicQuality ?? '320000');
+    },
+    qualityOptions() {
+      return [
+        {
+          value: '128000',
+          label: this.$t('settings.musicQuality.low'),
+          short: '128K',
+        },
+        {
+          value: '192000',
+          label: this.$t('settings.musicQuality.medium'),
+          short: '192K',
+        },
+        {
+          value: '320000',
+          label: this.$t('settings.musicQuality.high'),
+          short: '320K',
+        },
+        {
+          value: 'flac',
+          label: this.$t('settings.musicQuality.lossless'),
+          short: 'FLAC',
+        },
+        { value: '999000', label: 'Hi-Res', short: 'Hi-Res' },
+      ];
+    },
+    qualityText() {
+      const actual = this.player._audioQuality;
+      if (actual && actual.br) {
+        if (actual.type === 'flac' || actual.br >= 900000) return 'FLAC';
+        return `${Math.round(actual.br / 1000)}K`;
+      }
+      const option = this.qualityOptions.find(
+        o => o.value === this.currentQuality
+      );
+      return option ? option.short : '320K';
     },
     isShowLyricTypeSwitch() {
       return this.romalyric.length > 0 && this.tlyric.length > 0;
@@ -482,6 +545,7 @@ export default {
     if (process.env.IS_ELECTRON === true) {
       this.setLyricsInterval();
     }
+    window.addEventListener('click', this.closeQualityMenu);
     document.addEventListener('keydown', e => {
       if (e.key === 'F11') {
         e.preventDefault();
@@ -493,6 +557,7 @@ export default {
     });
   },
   beforeDestroy: function () {
+    window.removeEventListener('click', this.closeQualityMenu);
     if (this.timer) {
       clearInterval(this.timer);
     }
@@ -503,7 +568,7 @@ export default {
   },
   methods: {
     ...mapMutations(['toggleLyrics', 'updateModal']),
-    ...mapActions(['likeATrack']),
+    ...mapActions(['likeATrack', 'showToast']),
     initDate() {
       var _this = this;
       clearInterval(this.timer);
@@ -533,6 +598,32 @@ export default {
     exitFullscreen() {
       if (document.fullscreenElement) {
         document.exitFullscreen();
+      }
+    },
+    toggleQualityMenu() {
+      this.showQualityMenu = !this.showQualityMenu;
+    },
+    closeQualityMenu() {
+      this.showQualityMenu = false;
+    },
+    async changeQuality(value) {
+      this.showQualityMenu = false;
+      if (value === this.currentQuality) return;
+      const option = this.qualityOptions.find(o => o.value === value);
+      const loggedIn = isAccountLoggedIn();
+      const loaded = await this.player.setMusicQuality(value);
+      if (!loggedIn) {
+        this.showToast(this.$t('player.qualityNeedLogin'));
+        return;
+      }
+      if (!loaded) {
+        this.showToast(this.$t('player.qualityUnavailable'));
+        return;
+      }
+      if (option) {
+        this.showToast(
+          this.$t('player.qualityChanged', { quality: option.label })
+        );
       }
     },
     addToPlaylist() {
@@ -866,6 +957,79 @@ export default {
       .top-right {
         display: flex;
         justify-content: space-between;
+
+        .quality-control {
+          position: relative;
+          display: flex;
+          align-items: center;
+          margin-right: 4px;
+
+          .quality-button {
+            padding: 2px 6px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--color-text);
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 18px;
+            opacity: 0.58;
+            cursor: default;
+            transition: opacity 125ms ease-out, background 125ms ease-out;
+
+            &:hover {
+              opacity: 0.88;
+              background: rgba(128, 128, 128, 0.12);
+            }
+          }
+
+          .quality-menu {
+            position: absolute;
+            bottom: 28px;
+            left: 0;
+            min-width: 128px;
+            padding: 6px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+
+            [data-theme='dark'] & {
+              background: rgba(36, 36, 36, 0.78);
+              border-color: rgba(255, 255, 255, 0.08);
+              box-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
+            }
+
+            .item {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 8px 12px;
+              border-radius: 8px;
+              color: var(--color-text);
+              font-size: 13px;
+              font-weight: 600;
+              white-space: nowrap;
+              cursor: default;
+
+              &:hover {
+                color: var(--color-primary);
+                background: var(--color-primary-bg-for-transparent);
+              }
+
+              &.active {
+                color: var(--color-primary);
+              }
+
+              .check {
+                margin-left: 12px;
+                font-size: 12px;
+              }
+            }
+          }
+        }
 
         .volume-control {
           margin: 0 10px;
