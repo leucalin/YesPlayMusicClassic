@@ -136,6 +136,7 @@ module.exports = {
           icon: 'build/icons/icon.ico',
         },
         linux: {
+          maintainer: 'leucalin <177795243+leucalin@users.noreply.github.com>',
           target: [
             {
               target: 'AppImage',

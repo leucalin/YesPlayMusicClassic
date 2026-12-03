@@ -3,7 +3,7 @@
   "version": "0.5.0",
   "private": true,
   "description": "YesPlayMusicClassic, a maintenance fork of YesPlayMusic 0.4.x (third party music player for Netease Music)",
-  "author": "leucalin",
+  "author": "leucalin <177795243+leucalin@users.noreply.github.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
