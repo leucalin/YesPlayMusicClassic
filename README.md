@@ -75,7 +75,7 @@ Vue 2 和 webpack 4 都已停止维护。1.x 的代码是 Options API + webpack 
 
 - macOS：安装包未签名，首次打开需右键选择「打开」，或执行 `xattr -dr com.apple.quarantine /Applications/YesPlayMusicClassic.app`。
 - Windows：安装包未签名，SmartScreen 提示时选择「更多信息 → 仍要运行」。
-- Linux：提供 AppImage、deb（x64 / arm64）、rpm、tar.gz 等格式。
+- Linux：提供 AppImage、deb（x64 / arm64）、rpm、tar.gz、pacman 等格式。
 
 从 `0.4.x` 升级请直接覆盖安装，数据无需迁移。
 
