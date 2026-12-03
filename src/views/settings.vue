@@ -789,7 +789,9 @@
       <div class="footer">
         <p class="author"
           >MADE BY
-          <a href="http://github.com/qier222" target="_blank">QIER222</a></p
+          <a href="https://github.com/qier222" target="_blank">QIER222</a>
+          · MAINTAINED BY
+          <a href="https://github.com/leucalin" target="_blank">LEUCALIN</a></p
         >
         <p class="version">v{{ version }}</p>
 
