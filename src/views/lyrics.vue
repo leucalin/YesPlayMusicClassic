@@ -613,7 +613,22 @@ export default {
     async changeQuality(value) {
       this.showQualityMenu = false;
       if (value === this.currentQuality) return;
-      await this.player.setMusicQuality(value);
+      const option = this.qualityOptions.find(o => o.value === value);
+      const loggedIn = isAccountLoggedIn();
+      const loaded = await this.player.setMusicQuality(value);
+      if (!loggedIn) {
+        this.showToast(this.$t('player.qualityNeedLogin'));
+        return;
+      }
+      if (!loaded) {
+        this.showToast(this.$t('player.qualityUnavailable'));
+        return;
+      }
+      if (option) {
+        this.showToast(
+          this.$t('player.qualityChanged', { quality: option.label })
+        );
+      }
     },
     addToPlaylist() {
       if (!isAccountLoggedIn()) {
