@@ -21,7 +21,7 @@ module.exports = {
     },
   },
   pwa: {
-    name: 'YesPlayMusic',
+    name: 'YesPlayMusicClassic',
     iconPaths: {
       favicon32: 'img/icons/favicon-32x32.png',
     },
@@ -38,7 +38,7 @@ module.exports = {
       entry: 'src/main.js',
       template: 'public/index.html',
       filename: 'index.html',
-      title: 'YesPlayMusic',
+      title: 'YesPlayMusicClassic',
       chunks: ['main', 'chunk-vendors', 'chunk-common', 'index'],
     },
   },
@@ -88,15 +88,18 @@ module.exports = {
       nodeIntegration: true,
       externals: ['@unblockneteasemusic/rust-napi'],
       builderOptions: {
-        productName: 'YesPlayMusic',
-        copyright: 'Copyright © YesPlayMusic',
+        // Keep the original appId so that existing 0.4.x installs upgrade in
+        // place and keep using the same userData directory.
+        appId: 'com.electron.yesplaymusic',
+        productName: 'YesPlayMusicClassic',
+        copyright: 'Copyright © 2020-2026 qier222, leucalin',
         // compression: "maximum", // 机器好的可以打开，配置压缩，开启后会让 .AppImage 格式的客户端启动缓慢
         asar: true,
         publish: [
           {
             provider: 'github',
-            owner: 'qier222',
-            repo: 'YesPlayMusic',
+            owner: 'leucalin',
+            repo: 'YesPlayMusicClassic',
             vPrefixedTagName: true,
             releaseType: 'draft',
           },
@@ -126,7 +129,7 @@ module.exports = {
               arch: ['x64'],
             },
           ],
-          publisherName: 'YesPlayMusic',
+          publisherName: 'YesPlayMusicClassic',
           icon: 'build/icons/icon.ico',
           publish: ['github'],
         },

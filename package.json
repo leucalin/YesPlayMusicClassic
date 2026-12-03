@@ -1,9 +1,15 @@
 {
   "name": "yesplaymusic",
-  "version": "0.4.11",
+  "version": "0.5.0",
   "private": true,
-  "description": "A third party music player for Netease Music",
-  "author": "qier222<qier222@outlook.com>",
+  "description": "YesPlayMusicClassic, a maintenance fork of YesPlayMusic 0.4.x (third party music player for Netease Music)",
+  "author": "leucalin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leucalin/YesPlayMusicClassic.git"
+  },
+  "homepage": "https://github.com/leucalin/YesPlayMusicClassic",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",

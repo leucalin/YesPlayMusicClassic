@@ -45,7 +45,7 @@ export function createTouchBar(window) {
 
   // 歌词显示标签 - 固定宽度以最大化显示空间
   const lyricLabel = new TouchBarLabel({
-    label: '♪ YesPlayMusic',
+    label: '♪ YesPlayMusicClassic',
     textColor: '#FFFFFF',
   });
 
@@ -62,7 +62,7 @@ export function createTouchBar(window) {
     if (lyric && lyric.trim()) {
       lyricLabel.label = `♪ ${lyric}`;
     } else {
-      lyricLabel.label = '♪ YesPlayMusic';
+      lyricLabel.label = '♪ YesPlayMusicClassic';
     }
   });
 

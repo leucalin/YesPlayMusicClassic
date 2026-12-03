@@ -6,8 +6,9 @@ export function createMpris(window) {
   const renderer = window.webContents;
 
   const player = Player({
+    // Keep the D-Bus bus name stable so players see a continuous MPRIS client.
     name: 'yesplaymusic',
-    identity: 'YesPlayMusic',
+    identity: 'YesPlayMusicClassic',
   });
 
   player.on('next', () => renderer.send('next'));
