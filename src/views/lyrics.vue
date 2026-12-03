@@ -396,22 +396,22 @@ export default {
       return [
         {
           value: '128000',
-          label: this.$t('settings.musicQuality.low'),
+          label: `${this.$t('settings.musicQuality.low')} - 128Kbps`,
           short: '128K',
         },
         {
           value: '192000',
-          label: this.$t('settings.musicQuality.medium'),
+          label: `${this.$t('settings.musicQuality.medium')} - 192Kbps`,
           short: '192K',
         },
         {
           value: '320000',
-          label: this.$t('settings.musicQuality.high'),
+          label: `${this.$t('settings.musicQuality.high')} - 320Kbps`,
           short: '320K',
         },
         {
           value: 'flac',
-          label: this.$t('settings.musicQuality.lossless'),
+          label: `${this.$t('settings.musicQuality.lossless')} - FLAC`,
           short: 'FLAC',
         },
         { value: '999000', label: 'Hi-Res', short: 'Hi-Res' },
@@ -613,22 +613,7 @@ export default {
     async changeQuality(value) {
       this.showQualityMenu = false;
       if (value === this.currentQuality) return;
-      const option = this.qualityOptions.find(o => o.value === value);
-      const loggedIn = isAccountLoggedIn();
-      const loaded = await this.player.setMusicQuality(value);
-      if (!loggedIn) {
-        this.showToast(this.$t('player.qualityNeedLogin'));
-        return;
-      }
-      if (!loaded) {
-        this.showToast(this.$t('player.qualityUnavailable'));
-        return;
-      }
-      if (option) {
-        this.showToast(
-          this.$t('player.qualityChanged', { quality: option.label })
-        );
-      }
+      await this.player.setMusicQuality(value);
     },
     addToPlaylist() {
       if (!isAccountLoggedIn()) {
@@ -990,7 +975,7 @@ export default {
           position: absolute;
           bottom: 24px;
           right: 0;
-          min-width: 128px;
+          min-width: 136px;
           padding: 6px;
           border-radius: 12px;
           background: rgba(255, 255, 255, 0.88);
@@ -1001,6 +986,7 @@ export default {
 
           [data-theme='dark'] & {
             background: rgba(36, 36, 36, 0.78);
+            backdrop-filter: blur(16px) contrast(120%) brightness(60%);
             border-color: rgba(255, 255, 255, 0.08);
             box-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
           }
@@ -1009,16 +995,15 @@ export default {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 12px;
+            padding: 10px 14px;
             border-radius: 8px;
             color: var(--color-text);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             white-space: nowrap;
             cursor: default;
 
             &:hover {
-              color: var(--color-primary);
               background: var(--color-primary-bg-for-transparent);
             }
 
