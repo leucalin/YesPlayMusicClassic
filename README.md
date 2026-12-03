@@ -1,26 +1,36 @@
 <p align="center">
-  <a href="https://music.qier222.com" target="blank">
+  <a href="https://github.com/leucalin/YesPlayMusicClassic" target="blank">
     <img src="images/logo.png" alt="Logo" width="156" height="156">
   </a>
-  <h2 align="center" style="font-weight: 600">YesPlayMusic</h2>
+  <h2 align="center" style="font-weight: 600">YesPlayMusicClassic</h2>
 
   <p align="center">
-    高颜值的第三方网易云播放器
+    高颜值的第三方网易云播放器 · 0.4.x 维护分支
     <br />
-    <a href="https://music.qier222.com" target="blank"><strong>🌎 访问DEMO</strong></a>&nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="#%EF%B8%8F-安装" target="blank"><strong>📦️ 下载安装包</strong></a>&nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="https://t.me/yesplaymusic" target="blank"><strong>💬 加入交流群</strong></a>
+    <a href="https://github.com/leucalin/YesPlayMusicClassic/releases" target="blank"><strong>📦️ 下载安装包</strong></a>&nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://github.com/qier222/YesPlayMusic" target="blank"><strong>⬆️ 原项目</strong></a>&nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://github.com/leucalin/YesPlayMusicClassic/issues" target="blank"><strong>💬 反馈问题</strong></a>
     <br />
     <br />
   </p>
 </p>
 
-[![Library][library-screenshot]](https://music.qier222.com)
+[![Library][library-screenshot]](https://github.com/leucalin/YesPlayMusicClassic)
 
-## 全新版本
+> **非官方维护分支。** YesPlayMusicClassic 基于 [YesPlayMusic](https://github.com/qier222/YesPlayMusic) 的 `1.x` 分支（v0.4.11，MIT 许可）继续维护，不是原作者的官方版本，也与网易云音乐官方无关。
+>
+> 原项目从 2.0 起改用 Flutter 重写，界面和操作逻辑变化很大；本分支保留 0.4.x 的 Vue 2 + Electron 实现，只做兼容性和稳定性维护。
 
-全新 2.0 Alpha 测试版已发布，欢迎前往 [Releases](https://github.com/qier222/YesPlayMusic/releases) 页面下载。
-当前版本将会进入维护模式，除重大 bug 修复外，不会再更新新功能。
+## ⬆️ 从 0.4.x 升级
+
+- 应用标识（`appId`）和数据目录保持不变，安装 `0.5.0` 后歌单、设置、登录状态、本地音乐库、缓存都会原样保留，无需手动迁移。
+- 版本号从 `0.5.0` 开始沿 `0.4.x` 递增；自动更新源已指向本仓库的 Release，不会再把用户推向 3.x。
+
+## 🧭 维护策略
+
+- 只维护 `0.5.x` 一条线，优先修 bug、兼容性问题和安全问题，不引入大功能。
+- 上游 `1.x` 已经冻结在 0.4.11，除非有安全修复，否则不合并上游改动。
+- 破坏既有使用习惯的改动不接受，这正是不跟随 3.x 的原因。
 
 ## ✨ 特性
 
@@ -47,14 +57,13 @@
 
 ## 📦️ 安装
 
-Electron 版本由 [@hawtim](https://github.com/hawtim) 和 [@qier222](https://github.com/qier222) 适配并维护，支持 macOS、Windows、Linux。
+前往本项目的 [Releases](https://github.com/leucalin/YesPlayMusicClassic/releases) 页面下载安装包，支持 macOS、Windows、Linux。
 
-访问本项目的 [Releases](https://github.com/qier222/YesPlayMusic/releases)
-页面下载安装包。
+- macOS：安装包未签名，首次打开需右键选择「打开」，或执行 `xattr -dr com.apple.quarantine /Applications/YesPlayMusicClassic.app`。
+- Windows：安装包未签名，SmartScreen 提示时选择「更多信息 → 仍要运行」。
+- Linux：提供 AppImage、deb、rpm、tar.gz、snap 等格式。
 
-- macOS 用户可以通过 Homebrew 来安装：`brew install --cask yesplaymusic`
-
-- Windows 用户可以通过 Scoop 来安装：`scoop install extras/yesplaymusic`
+从 `0.4.x` 升级请直接覆盖安装，数据无需迁移。
 
 ## 同类项目（排名无先后）
 
@@ -68,7 +77,7 @@ Electron 版本由 [@hawtim](https://github.com/hawtim) 和 [@qier222](https://g
 
 除了下载安装包使用，你还可以将本项目部署到 Vercel 或你的服务器上。下面是部署到 Vercel 的方法。
 
-本项目的 Demo (https://music.qier222.com) 就是部署在 Vercel 上的网站。
+原项目的 Demo (https://music.qier222.com) 就是部署在 Vercel 上的网站，可以对照部署效果。
 
 [![Powered by Vercel](https://www.datocms-assets.com/31049/1618983297-powered-by-vercel.svg)](https://vercel.com/?utm_source=ohmusic&utm_campaign=oss)
 
@@ -107,7 +116,7 @@ Electron 版本由 [@hawtim](https://github.com/hawtim) 和 [@qier222](https://g
 2. 克隆本仓库
 
 ```sh
-git clone --recursive https://github.com/qier222/YesPlayMusic.git
+git clone --recursive https://github.com/leucalin/YesPlayMusicClassic.git
 ```
 
 3. 安装依赖
@@ -172,7 +181,7 @@ YesPlayMusic 地址为 `http://localhost`
 2. 在 Replit shell 中运行以下命令
 
 ```sh
-bash <(curl -s -L https://raw.githubusercontent.com/qier222/YesPlayMusic/main/install-replit.sh)
+bash <(curl -s -L https://raw.githubusercontent.com/leucalin/YesPlayMusicClassic/main/install-replit.sh)
 ```
 
 3. 首次运行成功后，只需点击绿色按钮 `Run` 即可再次运行
@@ -190,7 +199,7 @@ cd /home/runner/${REPL_SLUG}/music && yarn install && yarn run build
 1. 打包 Electron 需要用到 Node.js 和 Yarn。可前往 [Node.js 官网](https://nodejs.org/zh-cn/) 下载安装包。安装 Node.js
    后可在终端里执行 `npm install -g yarn` 来安装 Yarn。
 
-2. 使用 `git clone --recursive https://github.com/qier222/YesPlayMusic.git` 克隆本仓库到本地。
+2. 使用 `git clone --recursive https://github.com/leucalin/YesPlayMusicClassic.git` 克隆本仓库到本地。
 
 3. 使用 `yarn install` 安装项目依赖。
 
@@ -234,15 +243,19 @@ yarn netease_api:run
 
 ## ☑️ Todo
 
-查看 Todo 请访问本项目的 [Projects](https://github.com/qier222/YesPlayMusic/projects/1)
-
-欢迎提 Issue 和 Pull request。
+欢迎提 Issue 和 Pull request。本分支只接受 bug 修复、兼容性改进和安全修复，不接受界面/交互大改。
 
 ## 📜 开源许可
 
-本项目仅供个人学习研究使用，禁止用于商业及非法用途。
+本项目基于 [MIT License](LICENSE) 开源，原始版权归 [qier222](https://github.com/qier222)（2020-2023）所有。YesPlayMusicClassic 是其非官方维护分支，同样以 MIT 许可发布；使用或再分发时请保留 [LICENSE](LICENSE) 中的版权与许可声明。
 
-基于 [MIT license](https://opensource.org/licenses/MIT) 许可进行开源。
+仅供个人学习研究使用，请勿用于商业及非法用途。
+
+## 🙏 致谢
+
+- [YesPlayMusic](https://github.com/qier222/YesPlayMusic) 原作者 [@qier222](https://github.com/qier222)
+- Electron 版本由 [@hawtim](https://github.com/hawtim) 和 [@qier222](https://github.com/qier222) 适配维护
+- [Binaryify/NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) 与 [UnblockNeteaseMusic](https://github.com/UnblockNeteaseMusic/server)
 
 ## 灵感来源
 
