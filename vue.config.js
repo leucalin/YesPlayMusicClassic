@@ -85,6 +85,10 @@ module.exports = {
   pluginOptions: {
     // electron-builder的配置文件
     electronBuilder: {
+      // Renderer is served over http://localhost:27232 by the main process, so
+      // assets must stay same-origin. The plugin's default app:// scheme is
+      // blocked by Chromium's CORS rules for module scripts on newer Electron.
+      customFileProtocol: './',
       nodeIntegration: true,
       externals: ['@unblockneteasemusic/rust-napi'],
       builderOptions: {
